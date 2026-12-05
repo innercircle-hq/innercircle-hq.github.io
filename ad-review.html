@@ -1,0 +1,166 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style><title>Ad &amp; OM Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: one narrow column, same tokens as Store Review. Intake form, then a confirmation panel. */
+:root{
+  --bg:#f6f5fb; --panel:#ffffff; --ink:#17142b; --muted:#625d7d; --line:#e3e0f0;
+  --accent:#5b3df5; --accent-ink:#ffffff; --accent-soft:#ece8ff;
+  --good:#12805c; --good-soft:#e2f5ec; --bad:#c2263d;
+  --display:"Bricolage Grotesque","Figtree",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#100e1c; --panel:#1a1730; --ink:#eeecf8; --muted:#a29dc0; --line:#2d2948;
+  --accent:#8b74ff; --accent-ink:#100e1c; --accent-soft:#2a2350;
+  --good:#4fd1a0; --good-soft:#123326; --bad:#ff7a8e; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#100e1c; --panel:#1a1730; --ink:#eeecf8; --muted:#a29dc0; --line:#2d2948;
+  --accent:#8b74ff; --accent-ink:#100e1c; --accent-soft:#2a2350;
+  --good:#4fd1a0; --good-soft:#123326; --bad:#ff7a8e; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font:700 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font:800 clamp(32px,6vw,48px)/1 var(--display);letter-spacing:-.02em;margin:8px 0 8px;text-wrap:balance}
+.lede{color:var(--muted);margin:0 0 20px;max-width:58ch}
+form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;gap:16px}
+label,.group{display:grid;gap:6px;font-weight:600;font-size:13.5px;min-width:0}
+label small,.group small{font-weight:400;color:var(--muted)}
+input,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;min-width:0}
+textarea{min-height:110px;resize:vertical}
+textarea.links{min-height:84px;font-family:var(--mono);font-size:13px}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:13.5px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 13px;cursor:pointer}
+.chips input{width:auto;margin:0;accent-color:var(--accent)}
+.chips label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.row label{font-size:12.5px}
+.row input{padding:9px 11px;font-size:14px}
+button{font:700 15px/1 var(--body);border-radius:10px;border:0;padding:13px 18px;cursor:pointer}
+.primary{background:var(--accent);color:var(--accent-ink)}
+.primary:disabled{opacity:.55;cursor:progress}
+.err{color:var(--bad);font-size:13px;font-weight:600;min-height:1em}
+#out{margin-top:18px}
+.panel{border:1.5px solid var(--good);background:var(--good-soft);border-radius:14px;padding:18px 20px;display:grid;gap:10px}
+.panel h2{font:800 22px/1.15 var(--display);margin:0}
+.panel p{margin:0}
+.tag{font:700 10.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--good)}
+.tips{margin:18px 0 0;padding:14px 16px;border:1px dashed var(--line);border-radius:12px;font-size:13.5px;color:var(--muted)}
+.tips b{color:var(--ink)}
+.tips ul{margin:6px 0 0;padding-left:18px;display:grid;gap:3px}
+.note{font-size:12.5px;color:var(--muted);margin-top:22px}
+</style></head><body>
+
+<div class="wrap">
+  <div class="eyebrow">Inner Circle · Ad &amp; OM Review</div>
+  <h1>Get your ads and OM reviewed</h1>
+  <p class="lede">Send your organic videos or paid ads and tell us what you want feedback on. A coach will go through them and get back to you in your support chat or the Discord.</p>
+
+  <form id="f" novalidate>
+    <label for="who">Whop or Discord username
+      <input id="who" name="who" autocomplete="username" placeholder="e.g. @jordanr" required maxlength="80">
+    </label>
+
+    <div class="group" role="group" aria-labelledby="typeLbl"><span id="typeLbl">What are you sending?</span>
+      <div class="chips" id="type">
+        <label><input type="radio" name="type" value="Organic (OM)" checked>Organic video (OM)</label>
+        <label><input type="radio" name="type" value="Paid ad">Paid ad</label>
+        <label><input type="radio" name="type" value="Both">Both</label>
+      </div>
+    </div>
+
+    <div class="group" role="group" aria-labelledby="platLbl"><span id="platLbl">Platform <small>pick any</small></span>
+      <div class="chips" id="plat">
+        <label><input type="checkbox" value="TikTok">TikTok</label>
+        <label><input type="checkbox" value="Instagram">Instagram</label>
+        <label><input type="checkbox" value="YouTube Shorts">YouTube Shorts</label>
+        <label><input type="checkbox" value="Facebook">Facebook</label>
+        <label><input type="checkbox" value="Meta Ads">Meta Ads</label>
+        <label><input type="checkbox" value="TikTok Ads">TikTok Ads</label>
+      </div>
+    </div>
+
+    <label for="links">Links to your videos or ads <small>one per line, up to 5. Use a post link, your profile, or a Google Drive / Loom link if it isn't posted yet</small>
+      <textarea id="links" class="links" required maxlength="1200" placeholder="https://www.tiktok.com/@you/video/...&#10;https://drive.google.com/..."></textarea>
+    </label>
+
+    <label for="product">Product or store link <small>optional</small>
+      <input id="product" type="url" inputmode="url" placeholder="https://yourstore.com/products/..." maxlength="200">
+    </label>
+
+    <div class="group" role="group" aria-labelledby="numLbl"><span id="numLbl">Your numbers so far <small>optional, fill in what you have</small></span>
+      <div class="row">
+        <label for="views">Views<input id="views" inputmode="numeric" maxlength="20" placeholder="e.g. 12k"></label>
+        <label for="spend">Ad spend<input id="spend" maxlength="20" placeholder="e.g. $40"></label>
+        <label for="ctr">CTR<input id="ctr" maxlength="20" placeholder="e.g. 1.2%"></label>
+        <label for="sales">Sales<input id="sales" inputmode="numeric" maxlength="20" placeholder="e.g. 3"></label>
+      </div>
+    </div>
+
+    <label for="help">What do you need help with?
+      <textarea id="help" required maxlength="1500" placeholder="e.g. My videos get 300-500 views and then die. Is it my hook? I've posted 15 videos this week."></textarea>
+    </label>
+
+    <div class="group" role="group" aria-labelledby="areasLbl"><span id="areasLbl">What should we look at? <small>optional, pick any</small></span>
+      <div class="chips" id="areas">
+        <label><input type="checkbox" value="Hook">Hook (first 3 sec)</label>
+        <label><input type="checkbox" value="Script & angle">Script &amp; angle</label>
+        <label><input type="checkbox" value="Editing">Editing</label>
+        <label><input type="checkbox" value="CTA & caption">CTA &amp; caption</label>
+        <label><input type="checkbox" value="AI video / Higgsfield">AI video / Higgsfield</label>
+        <label><input type="checkbox" value="Ad targeting & budget">Ad targeting &amp; budget</label>
+        <label><input type="checkbox" value="Reading my metrics">Reading my metrics</label>
+        <label><input type="checkbox" value="Everything">Everything</label>
+      </div>
+    </div>
+
+    <div><button class="primary" id="go" type="submit">Send for review</button></div>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+
+  <div id="out" aria-live="polite"></div>
+
+  <div class="tips"><b>Before you send it</b>
+    <ul>
+      <li>Make sure your account and videos are public, or share a Drive / Loom link anyone can open.</li>
+      <li>Send your best 3–5 recent videos, not just one. Patterns are easier to spot.</li>
+      <li>Check Mastering Hooks for More Sales and the Organic Content Playbook first. They catch the most common issues.</li>
+    </ul>
+  </div>
+  <p class="note" id="note"></p>
+</div>
+
+<script src="forms.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function normUrl(v){v=String(v||'').trim();if(!v)return '';if(!/^https?:\/\//i.test(v))v='https://'+v;try{const u=new URL(v);return /\./.test(u.hostname)?u.href:''}catch(e){return ''}}
+const picked=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(i=>i.value).join(', ');
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();$('err').textContent='';
+  const who=$('who').value.trim(), help=$('help').value.trim();
+  const raw=$('links').value.split(/[\n\s,]+/).map(s=>s.trim()).filter(Boolean);
+  const links=raw.map(normUrl);
+  const productRaw=$('product').value.trim(), product=normUrl(productRaw);
+  if(!who){$('err').textContent='Add your Whop or Discord username so we know who to send the feedback to.';$('who').focus();return;}
+  if(!links.length||links.some(l=>!l)){$('err').textContent='Paste at least one full link to your video or ad, one per line.';$('links').focus();return;}
+  if(links.length>5){$('err').textContent='Send up to 5 links at a time.';$('links').focus();return;}
+  if(productRaw&&!product){$('err').textContent='That product link doesn’t look right. Paste the full link or leave it empty.';$('product').focus();return;}
+  if(help.length<10){$('err').textContent='Tell us a bit about what you need help with.';$('help').focus();return;}
+  const nums=[['Views',$('views').value],['Spend',$('spend').value],['CTR',$('ctr').value],['Sales',$('sales').value]].filter(([,v])=>v.trim()).map(([k,v])=>k+': '+v.trim()).join(' · ');
+  $('go').disabled=true;
+  try{
+    const mode=await sendForm('ad-review',{who,type:document.querySelector('#type input:checked').value,platform:picked('plat')||'Not specified',links:links.join('\n'),product:product||'Not given',numbers:nums||'Not given',help,areas:picked('areas')||'Not specified'});
+    $('out').innerHTML=`<div class="panel"><span class="tag">Sent for review</span><h2>Got it. Your content is in the queue.</h2>
+      <p>We'll go through your ${links.length===1?'link':esc(links.length)+' links'} and reply to <b>${esc(who)}</b> in your support chat or the Discord. Keep posting while you wait.</p>
+      ${mode==='preview'?'<p style="color:var(--muted);font-size:13px">Preview mode: nothing was actually sent.</p>':''}</div>`;
+    $('f').reset();$('out').scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){$('err').textContent='Couldn’t send right now. Try again in a minute.'}
+  finally{$('go').disabled=false}
+});
+$('note').textContent=formLive()?'':'Preview: nothing is sent from this preview.';
+</script>
+</body></html>
