@@ -153,7 +153,10 @@ $('f').addEventListener('submit',async e=>{
   const nums=[['Views',$('views').value],['Spend',$('spend').value],['CTR',$('ctr').value],['Sales',$('sales').value]].filter(([,v])=>v.trim()).map(([k,v])=>k+': '+v.trim()).join(' · ');
   $('go').disabled=true;
   try{
-    const mode=await sendForm('ad-review',{who,type:document.querySelector('#type input:checked').value,platform:picked('plat')||'Not specified',links:links.join('\n'),product:product||'Not given',numbers:nums||'Not given',help,areas:picked('areas')||'Not specified'});
+    // Sent through the existing store-review inbox (the form script only accepts known form types), labelled so it stands out.
+    const type=document.querySelector('#type input:checked').value;
+    const details=['AD/OM REVIEW · '+type,'Platform: '+(picked('plat')||'Not specified'),'Product: '+(product||'Not given'),'Numbers: '+(nums||'Not given'),'',help].join('\n');
+    const mode=await sendForm('store-review',{who:who+' (AD/OM REVIEW)',store:links.join('\n'),help:details,areas:picked('areas')||'Not specified'});
     $('out').innerHTML=`<div class="panel"><span class="tag">Sent for review</span><h2>Got it. Your content is in the queue.</h2>
       <p>We'll go through your ${links.length===1?'link':esc(links.length)+' links'} and reply to <b>${esc(who)}</b> in your support chat or the Discord. Keep posting while you wait.</p>
       ${mode==='preview'?'<p style="color:var(--muted);font-size:13px">Preview mode: nothing was actually sent.</p>':''}</div>`;
