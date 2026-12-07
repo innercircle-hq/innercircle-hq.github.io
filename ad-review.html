@@ -30,7 +30,6 @@ label,.group{display:grid;gap:6px;font-weight:600;font-size:13.5px;min-width:0}
 label small,.group small{font-weight:400;color:var(--muted)}
 input,textarea{font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;width:100%;min-width:0}
 textarea{min-height:110px;resize:vertical}
-textarea.links{min-height:84px;font-family:var(--mono);font-size:13px}
 input:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips label{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:13.5px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:7px 13px;cursor:pointer}
@@ -83,8 +82,8 @@ button{font:700 15px/1 var(--body);border-radius:10px;border:0;padding:13px 18px
       </div>
     </div>
 
-    <label for="links">Links to your videos or ads <small>one per line, up to 5. Use a post link, your profile, or a Google Drive / Loom link if it isn't posted yet</small>
-      <textarea id="links" class="links" required maxlength="1200" placeholder="https://www.tiktok.com/@you/video/...&#10;https://drive.google.com/..."></textarea>
+    <label for="links">Link to your video or ad <small>one video per review. Use the post link, or a Google Drive / Loom link if it isn't posted yet</small>
+      <input id="links" type="url" inputmode="url" required maxlength="300" placeholder="https://www.tiktok.com/@you/video/...">
     </label>
 
     <label for="product">Product or store link <small>optional</small>
@@ -126,7 +125,7 @@ button{font:700 15px/1 var(--body);border-radius:10px;border:0;padding:13px 18px
   <div class="tips"><b>Before you send it</b>
     <ul>
       <li>Make sure your account and videos are public, or share a Drive / Loom link anyone can open.</li>
-      <li>Send your best 3–5 recent videos, not just one. Patterns are easier to spot.</li>
+      <li>Send your best recent video, the one you want to improve the most.</li>
       <li>Check Mastering Hooks for More Sales and the Organic Content Playbook first. They catch the most common issues.</li>
     </ul>
   </div>
@@ -142,12 +141,10 @@ const picked=id=>[...document.querySelectorAll('#'+id+' input:checked')].map(i=>
 $('f').addEventListener('submit',async e=>{
   e.preventDefault();$('err').textContent='';
   const who=$('who').value.trim(), help=$('help').value.trim();
-  const raw=$('links').value.split(/[\n\s,]+/).map(s=>s.trim()).filter(Boolean);
-  const links=raw.map(normUrl);
+  const rawLink=$('links').value.trim(), link=normUrl(rawLink);
   const productRaw=$('product').value.trim(), product=normUrl(productRaw);
   if(!who){$('err').textContent='Add your Whop or Discord username so we know who to send the feedback to.';$('who').focus();return;}
-  if(!links.length||links.some(l=>!l)){$('err').textContent='Paste at least one full link to your video or ad, one per line.';$('links').focus();return;}
-  if(links.length>5){$('err').textContent='Send up to 5 links at a time.';$('links').focus();return;}
+  if(!link||/\s/.test(rawLink)){$('err').textContent='Paste one full link to your video or ad, like https://www.tiktok.com/@you/video/...';$('links').focus();return;}
   if(productRaw&&!product){$('err').textContent='That product link doesn’t look right. Paste the full link or leave it empty.';$('product').focus();return;}
   if(help.length<10){$('err').textContent='Tell us a bit about what you need help with.';$('help').focus();return;}
   const nums=[['Views',$('views').value],['Spend',$('spend').value],['CTR',$('ctr').value],['Sales',$('sales').value]].filter(([,v])=>v.trim()).map(([k,v])=>k+': '+v.trim()).join(' · ');
@@ -156,9 +153,9 @@ $('f').addEventListener('submit',async e=>{
     // Sent through the existing store-review inbox (the form script only accepts known form types), labelled so it stands out.
     const type=document.querySelector('#type input:checked').value;
     const details=['AD/OM REVIEW · '+type,'Platform: '+(picked('plat')||'Not specified'),'Product: '+(product||'Not given'),'Numbers: '+(nums||'Not given'),'',help].join('\n');
-    const mode=await sendForm('store-review',{who:who+' (AD/OM REVIEW)',store:links.join('\n'),help:details,areas:picked('areas')||'Not specified'});
+    const mode=await sendForm('store-review',{who:who+' (AD/OM REVIEW)',store:link,help:details,areas:picked('areas')||'Not specified'});
     $('out').innerHTML=`<div class="panel"><span class="tag">Sent for review</span><h2>Got it. Your content is in the queue.</h2>
-      <p>We'll go through your ${links.length===1?'link':esc(links.length)+' links'} and reply to <b>${esc(who)}</b> in your support chat or the Discord. Keep posting while you wait.</p>
+      <p>We'll go through your video and reply to <b>${esc(who)}</b> in your support chat or the Discord. Keep posting while you wait.</p>
       ${mode==='preview'?'<p style="color:var(--muted);font-size:13px">Preview mode: nothing was actually sent.</p>':''}</div>`;
     $('f').reset();$('out').scrollIntoView({behavior:'smooth',block:'start'});
   }catch(err){$('err').textContent='Couldn’t send right now. Try again in a minute.'}
